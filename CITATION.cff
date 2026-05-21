@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this software in academic work, please cite the underlying thesis."
+title: "Stochastic Portfolio Platform (SPP)"
+authors:
+  - family-names: "Mendoza Rebollar"
+    given-names: "Aldo"
+version: "0.1.0"
+date-released: "2026-05-20"
+license: MIT
+repository-code: "https://github.com/MrAAAldo/stochastic-portfolio-platform"
+abstract: >
+  Operational implementation of stochastic control for portfolio optimization
+  with regulatory constraints. Multi-asset CLI platform that materializes the
+  HJB equation, verification theorem and HARA Stone-Geary solver into a
+  reproducible engine with backtest, paper trading and risk gates.
+keywords:
+  - stochastic control
+  - portfolio optimization
+  - Hamilton-Jacobi-Bellman
+  - HARA Stone-Geary
+  - Merton
+  - Vasicek
+  - asset-liability management
+  - pension funds
+  - SIEFORE
+  - CONSAR
+preferred-citation:
+  type: thesis
+  authors:
+    - family-names: "Mendoza Rebollar"
+      given-names: "Aldo"
+  title: >
+    Control Estocástico en Optimización de Portafolios de Inversión:
+    Aplicación al Régimen de Inversión CONSAR y al Fondo de Pensiones para
+    el Bienestar
+  thesis-type: "Tesis de Licenciatura en Actuaría"
+  institution:
+    name: "Facultad de Ciencias Físico Matemáticas, Benemérita Universidad Autónoma de Puebla"
+  year: 2026

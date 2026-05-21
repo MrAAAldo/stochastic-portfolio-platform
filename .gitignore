@@ -1,0 +1,84 @@
+# ─── Python ──────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ─── Virtual envs ────────────────────────────────────────
+venv/
+env/
+ENV/
+.venv/
+.env
+
+# ─── Testing ─────────────────────────────────────────────
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# ─── Editors ─────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ─── SPP-specific ────────────────────────────────────────
+# Local data cache (default ~/.spp/, but in-tree fallback also ignored)
+spp_data/
+.spp/
+*.sqlite
+*.db
+*.parquet
+*.csv.gz
+
+# Local secrets and configuration overrides
+.env.local
+.env.*.local
+config/local.yaml
+config/*.local.yaml
+
+# Generated reports and figures
+reports/
+*.html.report
+backtest_runs/
+
+# Logs
+logs/
+*.log
+*.jsonl
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# IDE / OS
+Thumbs.db
+.AppleDouble
+.LSOverride

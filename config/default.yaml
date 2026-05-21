@@ -1,0 +1,183 @@
+# Stochastic Portfolio Platform — Default Configuration
+# Based on thesis Table 1 parameters
+
+version: "0.1.0"
+name: "stochastic-portfolio-platform"
+
+# Model parameters from thesis (Table 1)
+model_parameters:
+  mu: 0.10        # Expected return
+  sigma: 0.20     # Volatility
+  a: 0.50         # Vasicek mean reversion speed
+  b: 0.05         # Vasicek long-term mean
+  eta: 0.02       # Vasicek volatility
+  rho: 0.30       # Stock-rate correlation
+  gamma: 0.50     # CRRA coefficient
+  alpha: 0.02     # CARA coefficient
+  X0: 100.0       # Initial wealth
+  r0: 0.03        # Initial rate
+  T: 1.0          # Horizon (years)
+
+# Risk limits — NON-NEGOTIABLE
+risk_limits:
+  max_position_pct: 0.20           # Max 20% in any single asset
+  max_single_trade_pct: 0.05       # Max 5% per trade
+  max_leverage: 1.0                # No leverage
+  max_drawdown_pct: 0.08           # Kill switch at 8% drawdown
+  max_daily_loss_pct: 0.03         # Kill switch at 3% daily loss
+  max_concentration_pct: 0.30      # Top holding max 30%
+  min_cash_pct: 0.05              # Always keep 5% cash
+  allowed_asset_classes:
+    - equity
+    - crypto
+    - prediction
+    - forex
+    - cash
+  max_assets: 50
+  long_only: true
+
+# Data pipeline
+data:
+  cache_dir: ""      # Empty = ~/.spp/cache (auto-detected)
+  storage_dir: ""    # Empty = ~/.spp/storage (auto-detected)
+  default_start_date: "2020-01-01"
+  yahoo_enabled: true
+  alpaca_enabled: false
+  fred_enabled: false
+  alpha_vantage_enabled: false
+  finnhub_enabled: false
+  crypto_enabled: false
+  polymarket_enabled: false
+  binance_enabled: false
+  oanda_enabled: false
+  kalshi_enabled: false
+
+# Strategy
+strategy:
+  default_strategy: "merton_vasicek"
+  utility_type: "log"              # log, crra, cara
+  rebalance_threshold_pct: 0.05    # Rebalance when drift > 5%
+  rebalance_frequency_days: 30     # Or monthly
+  lookback_days: 252               # 1 year for parameter estimation
+  estimation_method: "mle"         # mle for GBM, ols for Vasicek
+
+# Execution
+execution:
+  broker: "simulated"
+  paper_trading: true
+  max_slippage_bps: 10.0
+  commission_per_share: 0.0
+
+# Dashboard
+dashboard:
+  port: 8501
+  refresh_seconds: 60
+
+# Asset universe
+universe:
+  benchmark: "SPY"
+  assets:
+    # Core equity ETFs
+    - symbol: "SPY"
+      name: "S&P 500 ETF"
+      asset_class: "equity"
+      weight_hint: 0.40
+    - symbol: "QQQ"
+      name: "Nasdaq 100 ETF"
+      asset_class: "equity"
+      weight_hint: 0.15
+    - symbol: "IWM"
+      name: "Russell 2000 ETF"
+      asset_class: "equity"
+      weight_hint: 0.10
+    - symbol: "VGK"
+      name: "FTSE Europe ETF"
+      asset_class: "equity"
+      weight_hint: 0.05
+    - symbol: "EEM"
+      name: "Emerging Markets ETF"
+      asset_class: "equity"
+      weight_hint: 0.05
+    # Fixed income
+    - symbol: "TLT"
+      name: "20+ Year Treasury Bond ETF"
+      asset_class: "fixed_income"
+      weight_hint: 0.10
+    - symbol: "IEF"
+      name: "7-10 Year Treasury Bond ETF"
+      asset_class: "fixed_income"
+      weight_hint: 0.05
+    - symbol: "SHY"
+      name: "1-3 Year Treasury Bond ETF"
+      asset_class: "fixed_income"
+      weight_hint: 0.05
+    # Commodities
+    - symbol: "GLD"
+      name: "Gold ETF"
+      asset_class: "commodity"
+      weight_hint: 0.05
+
+# Multi-market orchestrator
+markets:
+  gamma: 0.50                         # Global CRRA coefficient
+  total_capital: 100000.0
+  rebalance_hours: 24
+  markets:
+    etfs:
+      market_type: "equity"
+      enabled: true
+      provider_name: "yahoo"
+      broker_name: "simulated"
+      strategy_name: "merton_vasicek"
+      symbols: ["SPY", "QQQ"]
+      max_allocation_pct: 0.35
+      paper: true
+    polymarket:
+      market_type: "prediction"
+      enabled: false
+      provider_name: "polymarket"
+      broker_name: "polymarket"
+      strategy_name: "prediction_market"
+      symbols: []
+      max_allocation_pct: 0.25
+      paper: true
+    crypto:
+      market_type: "crypto"
+      enabled: false
+      provider_name: "binance"
+      broker_name: "binance"
+      strategy_name: "crypto_funding"
+      symbols: ["BTCUSDT", "ETHUSDT"]
+      max_allocation_pct: 0.20
+      paper: true
+    forex:
+      market_type: "forex"
+      enabled: false
+      provider_name: "oanda"
+      broker_name: "oanda"
+      strategy_name: "forex_carry"
+      symbols: ["EUR_USD", "GBP_USD"]
+      max_allocation_pct: 0.20
+      paper: true
+    kalshi:
+      market_type: "prediction"
+      enabled: false
+      provider_name: "kalshi"
+      broker_name: "kalshi"
+      strategy_name: "prediction_market"
+      symbols: []
+      max_allocation_pct: 0.15
+      paper: true
+
+# Telegram notifications
+telegram:
+  bot_token: ""
+  chat_id: ""
+  enabled: false
+
+# Daily scheduler
+scheduler:
+  run_hour: 9
+  run_minute: 30
+  timezone: "America/New_York"
+  enabled: false
